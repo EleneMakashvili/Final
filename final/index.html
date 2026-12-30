@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>თბილისის არქიტექტურული ევოლუცია | ინტერაქტიული მულტიმედიური ისტორია</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet.js -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Swiper.js -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- vis-timeline -->
+  <link rel="stylesheet" href="https://unpkg.com/vis-timeline@7.7.3/styles/vis-timeline-graph2d.min.css" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- GSAP Scroll Progress Bar -->
+  <div id="progress-bar"></div>
+
+  <header class="navbar">
+    <div class="logo">თბილისის ქრონიკები</div>
+    <nav>
+      <a href="#gallery-section">გალერეა</a>
+      <a href="#timeline-section">ქრონოლოგია</a>
+      <a href="#map-section">რუკა</a>
+      <a href="#data-section">მონაცემები</a>
+    </nav>
+    <div class="era-indicator">
+      აქტიური ეპოქა: <span id="active-era-badge">ყველა</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-tag">ინტერაქტიული მულტიმედიური პროექტი</span>
+        <h1>თბილისის არქიტექტურული და კულტურული ევოლუცია</h1>
+        <p>IV საუკუნიდან თანამედროვეობამდე — გამოიკვლიეთ ქალაქის 8 საკვანძო ძეგლი დროში (vis-timeline), სივრცეში (Leaflet), გალერეასა (Swiper) და მონაცემებში (D3.js).</p>
+        <div class="hero-actions">
+          <a href="#timeline-section" class="btn-primary">მოგზაურობის დაწყება</a>
+          <button id="tour-btn" class="btn-outline">ავტომატური ტური</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong>8</strong>
+            <span>მთავარი ძეგლი</span>
+          </div>
+          <div class="stat-box">
+            <strong>15</strong>
+            <span>ისტორიული თარიღი</span>
+          </div>
+          <div class="stat-box">
+            <strong>4</strong>
+            <span>არქიტექტურული ეპოქა</span>
+          </div>
+          <div class="stat-box">
+            <strong>1600+</strong>
+            <span>წლის ისტორია</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.1 Multimedia Gallery (Swiper.js) -->
+    <section id="gallery-section" class="section-container">
+      <div class="section-header">
+        <div>
+          <h2>მულტიმედიური გალერეა</h2>
+          <p class="section-subtitle">Swiper.js — სინქრონიზებულია რუკასთან და თაიმლაინთან (დააკლიკეთ ფოტოს გასადიდებლად)</p>
+        </div>
+        <div class="gallery-counter" id="gallery-counter">1 / 8</div>
+      </div>
+
+      <div class="swiper mySwiper">
+        <div class="swiper-wrapper" id="gallery-wrapper"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </section>
+
+    <!-- 3.2 Interactive Timeline (vis-timeline) -->
+    <section id="timeline-section" class="section-container">
+      <div class="section-header">
+        <div>
+          <h2>ინტერაქტიული ქრონოლოგია (vis-timeline)</h2>
+          <p class="section-subtitle">აირჩიეთ მოვლენა თაიმლაინზე ან რუკაზე — ორივე ავტომატურად სინქრონიზდება</p>
+        </div>
+        <button id="reset-filter" class="btn-secondary hidden">ყველა ეპოქის ჩვენება</button>
+      </div>
+
+      <!-- Era Filter Pills -->
+      <div class="era-filter-bar" id="era-filter-bar"></div>
+
+      <!-- Timeline Usability Controls -->
+      <div class="timeline-controls">
+        <div class="control-group">
+          <button id="tl-prev" class="ctrl-btn" title="წინა მოვლენა">← წინა</button>
+          <button id="tl-next" class="ctrl-btn" title="შემდეგი მოვლენა">შემდეგი →</button>
+        </div>
+        <div class="control-group">
+          <button id="tl-zoom-in" class="ctrl-btn" title="გადიდება">+ გადიდება</button>
+          <button id="tl-zoom-out" class="ctrl-btn" title="დაპატარავება">− დაპატარავება</button>
+          <button id="tl-fit" class="ctrl-btn" title="ყველა მოვლენის ჩვენება">ყველას ჩვენება</button>
+        </div>
+      </div>
+
+      <div id="vis-timeline"></div>
+      <div id="timeline-detail" class="timeline-detail"></div>
+    </section>
+
+    <!-- 3.3 Interactive Map (Leaflet.js) -->
+    <section id="map-section" class="section-container">
+      <div class="section-header">
+        <div>
+          <h2>ინტერაქტიული რუკა (Leaflet.js)</h2>
+          <p class="section-subtitle">დააკლიკეთ მარკერს ფოტოს სანახავად და თაიმლაინის გადასაყვანად</p>
+        </div>
+        <label class="route-toggle">
+          <input type="checkbox" id="toggle-route" checked />
+          ქრონოლოგიური მარშრუტი
+        </label>
+      </div>
+      <div id="map"></div>
+      <div id="map-quick-bar" class="map-quick-bar"></div>
+      <div class="map-legend" id="map-legend"></div>
+    </section>
+
+    <!-- 3.4 Data Visualization (D3.js) -->
+    <section id="data-section" class="section-container">
+      <div class="section-header">
+        <div>
+          <h2>ისტორიული ქრონოლოგიისა და კატეგორიების ანალიზი (D3.js)</h2>
+          <p class="section-subtitle">15 დოკუმენტირებული ისტორიულ-არქიტექტურული მოვლენა (დააკლიკეთ სვეტს ეპოქის გასაფილტრად)</p>
+        </div>
+      </div>
+      <div id="chart-container"></div>
+      <div id="tooltip" class="d3-tooltip"></div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Image Lightbox -->
+  <div id="lightbox" class="lightbox hidden">
+    <button id="lightbox-close" class="lightbox-close" aria-label="დახურვა">×</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <footer>
+    <p>© 2026 თბილისის არქიტექტურული ევოლუცია | HTML5 • CSS3 • Vanilla JS • Leaflet.js • D3.js • vis-timeline • Swiper.js • GSAP</p>
+  </footer>
+
+  <!-- Libraries via CDN -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://unpkg.com/vis-timeline@7.7.3/standalone/umd/vis-timeline-graph2d.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Main Module -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
