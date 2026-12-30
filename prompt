@@ -1,0 +1,21 @@
+I'm building an interactive multimedia storytelling website in Georgian about the architectural and cultural evolution of Tbilisi ('თბილისის არქიტექტურული და კულტურული ევოლუცია') for a university project.
+
+Please use only HTML5, CSS3, and Vanilla JavaScript (ES6 modules)—no React, Vue, or other frameworks—along with these 5 libraries via CDN: Leaflet.js, D3.js, vis-timeline, GSAP (with ScrollTrigger), and Swiper.js.
+
+Put all files directly in one folder (index.html, styles.css, state.js, data.js, gallery.js, timeline.js, map.js, chart.js, and app.js) so I can run it with VS Code Live Server, and use my local photos inside images/ (nariqala.jpg, anchiskhati.jpg, metekhi.jpg, abanotubani.jpg, opera.jpg, tsu.jpg, roads-ministry.jpg, peace-bridge.jpg).
+
+Include these features with a clean dark theme (Noto Sans Georgian font):
+
+A Hero section with stats (8 landmarks, 15 dates, 4 eras, 1600+ years) and an Auto-Guided Tour button.
+
+A Swiper.js photo gallery with captions, slide counter, navigation arrows, and a click-to-enlarge lightbox.
+
+A vis-timeline grouped by 4 eras with color-coded items, zoom in/out, fit-all, previous/next buttons, era filter pills, and a detail panel showing the landmark's photo, architect, GPS coordinates, and prev/next navigation.
+
+A Leaflet.js map using free OpenStreetMap tiles (dark CSS filter, no API key), color-coded markers by era, a toggleable chronological route line, quick-jump landmark pills, and rich popups that show the landmark's photo and description when clicked.
+
+A D3.js bar chart counting 15 real historical/architectural milestones (no fake numbers), with hover tooltips listing the events and click-to-filter by era.
+
+GSAP scroll reveal animations and a top scroll progress bar.
+
+Connect all components through a simple EventBus (CustomEvent) so that clicking a map marker selects/focuses the timeline item, updates the detail card, and switches the gallery slide—and clicking the timeline, quick-jump pills, or chart bars updates the other components in sync. Also include a README.md documenting the project.
